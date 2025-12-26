@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dark Light Mode Toggle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== ROOT COLORS ===== */
+:root {
+    --bg-light: #f5f7fb;
+    --text-light: #1a1a1a;
+    --card-light: rgba(255,255,255,0.7);
+
+    --bg-dark: #0f2027;
+    --text-dark: #ffffff;
+    --card-dark: rgba(0,0,0,0.6);
+
+    --accent: #6c63ff;
+    --transition: all 0.4s ease;
+}
+
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+/* ===== DARK MODE ===== */
+body.dark {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: var(--text-dark);
+}
+
+/* ===== CARD ===== */
+.container {
+    background: var(--card-light);
+    backdrop-filter: blur(12px);
+    padding: 35px;
+    border-radius: 18px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transition: var(--transition);
+}
+
+body.dark .container {
+    background: var(--card-dark);
+}
+
+/* ===== TITLE ===== */
+h1 {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+p {
+    opacity: 0.85;
+}
+
+/* ===== TOGGLE BUTTON ===== */
+.toggle {
+    margin-top: 25px;
+    width: 70px;
+    height: 36px;
+    background: #ccc;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition);
+}
+
+.toggle::before {
+    content: "🌙";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+/* ===== TOGGLE ACTIVE ===== */
+body.dark .toggle {
+    background: var(--accent);
+}
+
+body.dark .toggle::before {
+    transform: translateX(34px);
+    content: "☀️";
+}
+
+/* ===== FOOTER TEXT ===== */
+.footer {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Dark / Light Mode Toggle</h1>
+    <p>Switch between Dark and Light themes with smooth transitions.</p>
+
+    <div class="toggle" id="toggleBtn"></div>
+
+    <div class="footer">Theme preference is saved</div>
+</div>
+
+<script>
+const toggleBtn = document.getElementById("toggleBtn");
+const body = document.body;
+
+/* Load saved theme */
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "dark") {
+    body.classList.add("dark");
+}
+
+/* Toggle theme */
+toggleBtn.addEventListener("click", () => {
+    body.classList.toggle("dark");
+
+    if (body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+});
+</script>
+
+</body>
+</html>

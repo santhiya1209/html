@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital Clock Project</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --bg: #000;
+    --box: rgba(0,0,0,0.8);
+    --text: #00ffcc;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.clock-box {
+    background: var(--box);
+    color: var(--text);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 30px var(--text);
+    width: 90%;
+    max-width: 450px;
+}
+
+/* TITLE */
+.title {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.time {
+    font-size: 3rem;
+    animation: glow 1.5s infinite alternate;
+}
+
+.ampm {
+    font-size: 1.2rem;
+}
+
+.date {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: white;
+}
+
+.controls {
+    margin-top: 20px;
+}
+
+button {
+    padding: 8px 14px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dark { background: #111; color: #00ffcc; }
+.light { background: #fff; color: #000; }
+.neon { background: #000; color: #39ff14; }
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px var(--text); }
+    to { text-shadow: 0 0 25px var(--text); }
+}
+
+@media (max-width: 600px) {
+    .time { font-size: 2.2rem; }
+    .title { font-size: 1.4rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock-box">
+
+    <!-- PROJECT TITLE -->
+    <div class="title">Digital Clock</div>
+
+    <div class="time" id="time">00:00:00</div>
+    <div class="ampm" id="ampm">AM</div>
+    <div class="date" id="date"></div>
+
+    <div class="controls">
+        <button onclick="toggleFormat()">12H / 24H</button>
+        <button class="dark" onclick="setTheme('dark')">Dark</button>
+        <button class="light" onclick="setTheme('light')">Light</button>
+        <button class="neon" onclick="setTheme('neon')">Neon</button>
+    </div>
+</div>
+
+<script>
+let is24Hour = false;
+
+function updateClock() {
+    const now = new Date();
+    let h = now.getHours();
+    let m = now.getMinutes();
+    let s = now.getSeconds();
+    let ampm = h >= 12 ? "PM" : "AM";
+
+    if (!is24Hour) {
+        h = h % 12 || 12;
+        document.getElementById("ampm").style.display = "block";
+        document.getElementById("ampm").innerText = ampm;
+    } else {
+        document.getElementById("ampm").style.display = "none";
+    }
+
+    h = String(h).padStart(2, "0");
+    m = String(m).padStart(2, "0");
+    s = String(s).padStart(2, "0");
+
+    document.getElementById("time").innerText = `${h}:${m}:${s}`;
+    document.getElementById("date").innerText = now.toDateString();
+}
+
+function toggleFormat() {
+    is24Hour = !is24Hour;
+}
+
+function setTheme(theme) {
+    if (theme === "dark") {
+        document.documentElement.style.setProperty("--bg", "#000");
+        document.documentElement.style.setProperty("--box", "rgba(0,0,0,0.8)");
+        document.documentElement.style.setProperty("--text", "#00ffcc");
+    }
+    if (theme === "light") {
+        document.documentElement.style.setProperty("--bg", "#f2f2f2");
+        document.documentElement.style.setProperty("--box", "#ffffff");
+        document.documentElement.style.setProperty("--text", "#000000");
+    }
+    if (theme === "neon") {
+        document.documentElement.style.setProperty("--bg", "#000");
+        document.documentElement.style.setProperty("--box", "rgba(0,0,0,0.9)");
+        document.documentElement.style.setProperty("--text", "#39ff14");
+    }
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
